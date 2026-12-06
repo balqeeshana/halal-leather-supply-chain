@@ -312,9 +312,16 @@ contract HalalLeatherSupplyChain {
                 "InvalidRecipient: Producer can only transfer to a Distributor"
             );
         } else if (callerRole == Role.Distributor) {
+
             require(
                 roles[nextCustodian] == Role.Retailer,
                 "InvalidRecipient: Distributor can only transfer to a Retailer"
+            );
+
+             // Distributor must mark the batch as InTransit before transferring it.
+            require(
+                batch.supplyStatus == SupplyStatus.InTransit,
+                "InvalidStatus: Batch must be InTransit before transfer to Retailer"
             );
         } else {
             revert("AccessDenied: Caller role cannot transfer custody");
@@ -334,6 +341,7 @@ contract HalalLeatherSupplyChain {
         );
     }
 
+    
     function updateStatus(
         string calldata batchId,
         SupplyStatus newStatus
@@ -345,16 +353,33 @@ contract HalalLeatherSupplyChain {
 
         // Allow each participant to update only the status for their delivery stage.
         Role callerRole = roles[msg.sender];
+
         if (callerRole == Role.Distributor) {
+
+            // Distributor can only update Created batches to InTransit.
+            require(
+                previousStatus == SupplyStatus.Created,
+                "InvalidTransition: Batch must be Created before InTransit"
+            );
+
             require(
                 newStatus == SupplyStatus.InTransit,
                 "InvalidTransition: Distributor can only set status to InTransit"
             );
+
         } else if (callerRole == Role.Retailer) {
+
+            // Retailer can only update InTransit batches to AtRetailer.
+            require(
+                previousStatus == SupplyStatus.InTransit,
+                "InvalidTransition: Batch must be InTransit before AtRetailer"
+            );
+
             require(
                 newStatus == SupplyStatus.AtRetailer,
                 "InvalidTransition: Retailer can only set status to AtRetailer"
             );
+
         } else {
             revert("AccessDenied: Caller role cannot update logistics status");
         }
@@ -371,6 +396,7 @@ contract HalalLeatherSupplyChain {
             block.timestamp
         );
     }
+
 
     // Returns all stored details for a specific batch.
     function getBatchDetails(string calldata batchId)

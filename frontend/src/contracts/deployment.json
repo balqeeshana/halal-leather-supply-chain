@@ -1,11 +1,11 @@
 {
   "contractName": "HalalLeatherSupplyChain",
-  "contractAddress": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
-  "chainId": 31337,
-  "networkName": "default",
-  "deployedBlock": 1,
-  "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
-  "updatedAt": "2026-12-18T07:51:16.354Z",
+  "contractAddress": "0x7d56fcf64ca5273ab4575bed6ec011c7d2a1cbe2",
+  "chainId": 11155111,
+  "networkName": "sepolia",
+  "deployedBlock": 12374519,
+  "deployer": "0x04c3032cc5162edd80201378367bc32daf9dc1d4",
+  "updatedAt": "2026-12-20T06:23:18.080Z",
   "abi": [
     {
       "inputs": [],

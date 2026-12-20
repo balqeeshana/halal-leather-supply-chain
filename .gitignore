@@ -1,14 +1,18 @@
 # Node modules
+node_modules
 /node_modules
+frontend/node_modules
 
 # Compilation output
 /dist
+frontend/dist
 
 # pnpm deploy output
 /bundle
 
 # Hardhat Build Artifacts
 /artifacts
+/ignition/deployments
 
 # Hardhat compilation (v2) support directory
 /cache
@@ -20,6 +24,9 @@
 .env
 .env.*
 !.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 
 # Hardhat coverage reports
 /coverage
@@ -29,3 +36,5 @@
 
 # Snapshot cheatcodes output
 /snapshots
+
+*.tsbuildinfo

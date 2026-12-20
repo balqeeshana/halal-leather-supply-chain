@@ -1,57 +1,73 @@
-# Sample Hardhat 3 Project (`node:test` and `viem`)
+# HalalNodes — Halal Leather Supply Chain Tracking dApp
 
-This project showcases a Hardhat 3 project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
+A full-stack Ethereum Web3 decentralized application (dApp) built with **Hardhat 3**, **Solidity 0.8.39**, **React + TypeScript + Vite**, and **ethers.js v6** for tracking halal leather product batches from manufacturing and JAKIM certification through distribution and retail to consumer verification.
 
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Group: HalalNodes (BICS 4336 / CSCI 4312 — Semester 1, 2026/2027)
+- **Balqees Hana Binti Fairuzam** (`2419962`)
+- **Anis Daniyah Binti Mohd Faizal** (`2419018`)
+- **Haifa Adani Binti Hanafiah** (`2415106`)
 
-## Project Overview
+## Project Structure
 
-This example project includes:
-
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](https://nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
-
-## Usage
-
-### Running Tests
-
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
+```
+contracts/
+  HalalLeatherSupplyChain.sol       # Core smart contract (RBAC, certification, custody, status, IPFS hashes)
+ignition/modules/
+  HalalLeatherSupplyChain.ts        # Hardhat Ignition deployment module
+scripts/
+  deploy.ts                         # Hardhat 3 deployment + frontend ABI/address export script
+test/
+  HalalLeatherSupplyChain.t.sol     # 16 Solidity unit tests
+  HalalLeatherSupplyChain.ts        # Node.js + viem end-to-end integration tests
+frontend/
+  src/
+    contracts/deployment.json       # Auto-generated ABI & latest deployment metadata
+    services/web3.ts                # ethers.js v6 Web3 bridge (MetaMask + wallet-free RPC)
+    services/ipfs.ts                # IPFS Pinata upload + deterministic SHA-256 CIDv1 fallback
+    components/
+      ConsumerVerifyView.tsx        # Wallet-free Consumer portal, event timeline & document verifier
+      StakeholderViews.tsx          # Admin, Producer, JAKIM, Distributor, Retailer & Explorer views
+      QrCodeModal.tsx               # Batch QR generator & webcam/image QR scanner
+      IpfsUploadField.tsx           # IPFS document upload widget
+      SettingsModal.tsx             # Network, contract address & Pinata JWT settings
+hardhat.config.ts
+package.json
 ```
 
-You can also selectively run the Solidity or `node:test` tests:
+## Quick Start
 
-```shell
-npx hardhat test solidity
-npx hardhat test nodejs
+### 1. Install Dependencies & Run Tests
+
+```bash
+npm install
+npm --prefix frontend install
+npm test
 ```
 
-### Make a deployment to Sepolia
+Runs all **16 Solidity unit tests** and **2 TypeScript (`node:test` + `viem`) integration tests**.
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+### 2. Deploy to Ethereum Sepolia Testnet
 
-To run the deployment to a local chain:
+Configure your Sepolia RPC URL and deployer private key via Hardhat keystore (recommended) or environment variables:
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
+```bash
+npx hardhat keystore set SEPOLIA_RPC_URL
 npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+npm run deploy:sepolia
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+Or deploy via Hardhat Ignition:
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
+```bash
+npx hardhat ignition deploy ignition/modules/HalalLeatherSupplyChain.ts --network sepolia
 ```
+
+`scripts/deploy.ts` automatically writes the deployed contract address, block number, and ABI into `frontend/src/contracts/deployment.json`.
+
+### 3. Run the Front-End dApp
+
+```bash
+npm run frontend:dev
+```
+
+Open `http://localhost:5173`. Consumers can verify batches and scan QR codes without connecting MetaMask; stakeholders (Admin, Producer, JAKIM, Distributor, Retailer) connect MetaMask on Sepolia (or Localhost).

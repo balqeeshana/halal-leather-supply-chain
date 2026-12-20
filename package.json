@@ -1,13 +1,22 @@
 {
   "name": "halal-leather-supply-chain3",
   "version": "1.0.0",
-  "description": "",
+  "description": "Halal Leather Supply Chain Tracking dApp (Hardhat 3 + React + ethers.js v6)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:solidity": "hardhat test solidity",
+    "test:integration": "hardhat test nodejs",
+    "typecheck": "hardhat build && tsc --noEmit",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "node": "hardhat node",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["blockchain", "ethereum", "sepolia", "halal", "supply-chain", "dapp"],
+  "author": "HalalNodes",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
